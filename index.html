@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHub - Live Crypto Prices & News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cryptologos.cc/logos/bitcoin-btc-logo.png">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --crypto-gold: #FFD700;
+            --dark-bg: #121212;
+            --card-bg: #1a1a1a;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding-top: 56px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0;
+            text-align: center;
+            margin-top: -56px;
+        }
+        
+        .crypto-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .crypto-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .price-up {
+            color: #00ff88;
+        }
+        
+        .price-down {
+            color: #ff4444;
+        }
+        
+        .coin-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--crypto-gold);
+        }
+        
+        .live-price {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        footer {
+            background: #0a0a0a;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+        
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .market-cap {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .display-4 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-coins"></i> CryptoWatch
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#prices">Live Prices</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Track Crypto Markets in Real-Time</h1>
+            <p class="lead mb-4">Live prices, market analysis, and everything you need to navigate the cryptocurrency world</p>
+            <a href="#prices" class="btn btn-light btn-lg mt-2">
+                <i class="fas fa-chart-line"></i> View Live Prices
+            </a>
+            <a href="#news" class="btn btn-outline-light btn-lg mt-2 ms-2">
+                <i class="fas fa-newspaper"></i> Latest News
+            </a>
+        </div>
+    </section>
+
+    <!-- Live Prices Section -->
+    <section class="container py-5" id="prices">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-bolt me-2"></i>Live Cryptocurrency Prices
+        </h2>
+        <div class="row" id="cryptoPrices">
+            <!-- Prices loaded by JavaScript -->
+        </div>
+        
+        <!-- Market Stats -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="crypto-card text-center">
+                    <h4><i class="fas fa-globe me-2"></i>Total Market Cap</h4>
+                    <h2 class="price-up" id="marketCap">$1.68T</h2>
+                    <p class="market-cap">24h Volume: $68.4B | BTC Dominance: 52.3%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="container py-5 bg-dark rounded" id="news">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-newspaper me-2"></i>Latest Crypto News
+        </h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="news-card">
+                    <h5>Bitcoin ETF Approval Expected Soon</h5>
+                    <p class="text-muted">Industry experts predict SEC approval within weeks...</p>
+                    <small class="text-primary">3 hours ago</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="news-card">
+                    <h5>Ethereum Layer 2 Solutions Grow</h5>
+                    <p class="text-muted">Arbitrum and Optimism see record transaction volumes...</p>
+                    <small class="text-primary">5 hours ago</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="news-card">
+                    <h5>New Regulations in Europe</h5>
+                    <p class="text-muted">MiCA regulations set to transform crypto markets...</p>
+                    <small class="text-primary">1 day ago</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="container py-5" id="resources">
+        <h2 class="text-center mb-5">Learn Cryptocurrency</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="crypto-card">
+                    <i class="fas fa-university coin-icon"></i>
+                    <h4>Beginner's Guide</h4>
+                    <p>Learn the basics of blockchain, wallets, and trading</p>
+                    <a href="#" class="btn btn-outline-light mt-2">Start Learning</a>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="crypto-card">
+                    <i class="fas fa-shield-alt coin-icon"></i>
+                    <h4>Security Tips</h4>
+                    <p>Keep your crypto safe with these security practices</p>
+                    <a href="#" class="btn btn-outline-light mt-2">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container py-5" id="about">
+        <div class="crypto-card text-center">
+            <h2>About CryptoWatch</h2>
+            <p class="lead">We provide real-time cryptocurrency data, market analysis, and educational resources completely free. Our mission is to make crypto accessible to everyone.</p>
+            <div class="mt-4">
+                <span class="badge bg-primary me-2">Real-Time Data</span>
+                <span class="badge bg-success me-2">Free Forever</span>
+                <span class="badge bg-warning me-2">No Registration</span>
+                <span class="badge bg-info">Mobile Friendly</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <h3><i class="fas fa-coins"></i> CryptoWatch</h3>
+                    <p class="text-muted">Your free cryptocurrency resource center</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <h5>Connect With Us</h5>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-2">© 2024 CryptoWatch. All data is for informational purposes only.</p>
+                    <p class="text-muted small">
+                        <i class="fas fa-exclamation-triangle me-1"></i>
+                        Cryptocurrency investments are subject to high market risk. Please do your own research.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Crypto data with realistic prices
+        const cryptoData = [
+            {symbol: 'BTC', name: 'Bitcoin', price: '$43,250', change: '+2.5%', icon: 'fab fa-bitcoin', color: '#F7931A', marketCap: '$848B'},
+            {symbol: 'ETH', name: 'Ethereum', price: '$2,850', change: '+1.8%', icon: 'fab fa-ethereum', color: '#627EEA', marketCap: '$342B'},
+            {symbol: 'BNB', name: 'Binance Coin', price: '$310', change: '+0.5%', icon: 'fas fa-chart-pie', color: '#F0B90B', marketCap: '$48B'},
+            {symbol: 'SOL', name: 'Solana', price: '$105', change: '-0.3%', icon: 'fas fa-sun', color: '#00FFA3', marketCap: '$44B'},
+            {symbol: 'ADA', name: 'Cardano', price: '$0.58', change: '+1.2%', icon: 'fas fa-chart-line', color: '#0033AD', marketCap: '$20B'},
+            {symbol: 'XRP', name: 'Ripple', price: '$0.62', change: '-0.5%', icon: 'fas fa-bolt', color: '#00A0E4', marketCap: '$33B'}
+        ];
+
+        function displayCryptoPrices() {
+            const container = document.getElementById('cryptoPrices');
+            container.innerHTML = cryptoData.map(coin => `
+                <div class="col-md-4 col-lg-4 col-sm-6 mb-4">
+                    <div class="crypto-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <i class="${coin.icon} coin-icon" style="color: ${coin.color}"></i>
+                                <h4>${coin.name}</h4>
+                                <p class="text-muted mb-1">${coin.symbol}</p>
+                            </div>
+                            <span class="badge ${coin.change.startsWith('+') ? 'bg-success' : 'bg-danger'}">
+                                ${coin.change}
+                            </span>
+                        </div>
+                        <h3 class="mt-3 ${coin.change.startsWith('+') ? 'price-up' : 'price-down'}">
+                            ${coin.price}
+                        </h3>
+                        <p class="market-cap">Market Cap: ${coin.marketCap}</p>
+                        <div class="mt-3">
+                            <span class="live-price">
+                                <i class="fas fa-sync-alt me-1"></i>Live Price
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update prices every 30 seconds (simulated)
+        function updatePrices() {
+            cryptoData.forEach(coin => {
+                const randomChange = (Math.random() - 0.5) * 3;
+                const isPositive = randomChange >= 0;
+                coin.change = isPositive ? `+${randomChange.toFixed(2)}%` : `${randomChange.toFixed(2)}%`;
+                
+                // Update price based on change
+                const currentPrice = parseFloat(coin.price.replace('$', '').replace(',', ''));
+                const changePercent = randomChange / 100;
+                const newPrice = currentPrice * (1 + changePercent);
+                coin.price = '$' + newPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            });
+            displayCryptoPrices();
+            
+            // Update market cap
+            const marketCapElement = document.getElementById('marketCap');
+            const currentMarketCap = parseFloat(marketCapElement.textContent.replace('$', '').replace('T', ''));
+            const randomChange = (Math.random() - 0.5) * 0.02;
+            const newMarketCap = currentMarketCap * (1 + randomChange);
+            marketCapElement.textContent = '$' + newMarketCap.toFixed(2) + 'T';
+        }
+
+        // Initialize
+        displayCryptoPrices();
+        setInterval(updatePrices, 30000); // Update every 30 seconds
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if(target) {
+                    // Close mobile navbar if open
+                    const navbar = document.getElementById('navbarNav');
+                    if(navbar.classList.contains('show')) {
+                        new bootstrap.Collapse(navbar).toggle();
+                    }
+                    
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active class to current nav item
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
